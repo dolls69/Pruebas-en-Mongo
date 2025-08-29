@@ -1,14 +1,13 @@
- 
-<?php include "./header.php"; ?>
-<?php include "./clases/conexion.php"; ?>
+<?php include "./clases/conexion.php";
+      include "./clases/crud.php";
+      include "./header.php"; ?>
 <div class="container">
     <div class="row">
         <div class="col">
             <div class="card mt-5">
                 <div class="card-body">
-
                   <h2>Sistema CRUD @Postales</h2>
-                  <a href="a_usu.php" class= "btn btn-primary"><i class="fa-solid fa-plus"></i> Agreagar Registro</a>
+                  <a href="a_usu.php" class= "btn btn-primary"><i class="fa-solid fa-plus"></i> Agregar Registro</a>
                   <hr>
                     <table class="table table-sm table-hover table-bordered">
                         <thead>
@@ -20,18 +19,20 @@
                          <th>Acciones</th>   
                         </thead>
                         <tbody>
+                          <?php foreach ($cursor as $usuario){?>
                          <tr>
-                         <td></td>
-                         <td></td>
-                         <td></td>
-                         <td></td>
+                         <td><?php echo $usuario->nombre;?></td>
+                         <td><?php echo $usuario->apellido;?></td>
+                         <td><?php echo $usuario->edad;?></td>
+                         <td><?php echo $usuario->hobbies;?></td>
+                         <td>ver if</td>
                          <td class="text-center"><form action="m_usu.php" method="post">
-                            <button class="btn btn-warning"><i class="fa-solid fa-pen-to-square"></i>Editar</button>
-                            </form></td>
-                         <td class="text-center"><form action="d_usu.php" method="post">
-                            <button class="btn btn-danger"><i class="fa-solid fa-trash"></i>Eliminar</button>
+                            <button class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i>Editar</button>
+                            </form><form action="d_usu.php" method="post">
+                            <button class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i>Eliminar</button>
                             </form></td>
                          </tr>
+                         <?php }?>
                         </tbody>
                     </table>  
                 </div>
